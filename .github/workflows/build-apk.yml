@@ -23,15 +23,16 @@ jobs:
           grep -q 'android.permission.INTERNET' android/app/src/main/AndroidManifest.xml || \
           sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <application#' android/app/src/main/AndroidManifest.xml
       - run: flutter pub upgrade
-      - run: flutter build apk --release
+      - run: flutter build apk --release --split-per-abi
       - uses: actions/upload-artifact@v4
         with:
           name: meri-awaz-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/*.apk
       - name: Publish APK as a download on the Releases page
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk Meri-Awaz.apk
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk Meri-Awaz.apk
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk Meri-Awaz-older-phones.apk
           TAG="build-${{ github.run_number }}"
-          gh release create "$TAG" Meri-Awaz.apk --title "Meri Awaz test build ${{ github.run_number }}" --notes "Install on Android: download Meri-Awaz.apk and tap it." --latest
+          gh release create "$TAG" Meri-Awaz.apk Meri-Awaz-older-phones.apk --title "Meri Awaz test build ${{ github.run_number }}" --notes "Install on Android: download Meri-Awaz.apk and tap it. If it says the app is not compatible, use Meri-Awaz-older-phones.apk." --latest
         env:
           GH_TOKEN: ${{ github.token }}
