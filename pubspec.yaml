@@ -1,0 +1,17 @@
+name: meri_awaz
+description: Meri Awaz — write or type, translate, and hear it spoken.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_mlkit_digital_ink_recognition: ^0.14.0
+  google_mlkit_translation: ^0.13.0
+  flutter_tts: ^4.2.0
+
+flutter:
+  uses-material-design: true
